@@ -1,0 +1,31 @@
+# Visual Studio
+.vs/
+*.VC.db
+*.VC.opendb
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+*.cache
+*.log
+
+# IntelliSense / browse
+ipch/
+*.ipch
+*.aps
+*.ncb
+*.opendb
+*.ilk
+
+# Build output
+Debug/
+Release/
+x64/
+x86/
+Win32/
+ARM/
+ARM64/
+build/
+out/
+bin/
+obj/
