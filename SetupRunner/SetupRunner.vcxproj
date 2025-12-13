@@ -20,6 +20,7 @@
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="..\src\explorer.cpp" />
+    <ClCompile Include="..\src\fs.cpp" />
     <ClCompile Include="..\src\installer.cpp" />
     <ClCompile Include="..\src\main.cpp" />
     <ClCompile Include="..\src\process.cpp" />
@@ -27,6 +28,7 @@
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="..\src\explorer.h" />
+    <ClInclude Include="..\src\fs.h" />
     <ClInclude Include="..\src\installer.h" />
     <ClInclude Include="..\src\process.h" />
     <ClInclude Include="..\src\registry.h" />

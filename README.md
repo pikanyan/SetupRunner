@@ -1,25 +1,64 @@
-## SetupRunner（Windows 11 初期セットアップ自動化）
+# SetupRunner
 
-Windows のクリーンインストール後に毎回行う初期設定を、C++（WinAPI）で自動化するツールです。
+Windows 11 をクリーンインストールした直後に毎回行う
+**初期設定・ツール導入・設定反映**を、C++ (WinAPI) で自動化するセットアップツールです。
 
-### なぜ bat ではなく WinAPI（C++）なのか
+## できること
 
-bat（`reg add` や `taskkill`）でも同様の操作は可能ですが、本ツールは **WinAPI を採用**しています。理由は次の通りです。
+-   レジストリ設定の変更
 
--   **権限と失敗理由を正確に扱える**
-    HKLM（Machine / Policies 配下）のような管理者権限が必要な設定は、WinAPI（`RegCreateKeyExW` / `RegSetValueExW`）で実行し、失敗時に「管理者権限が必要」など原因に応じたエラー処理を行えるようにしています。
-    bat だと失敗時の分岐や原因特定が雑になりやすく、運用品質が落ちます。
+    -   拡張子表示 ON (HideFileExt = 0 / HKEY_CURRENT_USER)
+    -   隠しファイル表示 ON (Hidden = 1 / HKEY_CURRENT_USER)
 
--   **処理フローを安全に制御できる（冪等化しやすい）**
-    “書けたら次へ / 失敗なら中断” のように、ツール側で一貫した制御ができます（将来的に「読む → 必要なら書く」も拡張しやすい）。
+-   explorer.exe を再起動して設定を反映
 
--   **Explorer の再起動を安全・高速に行える**
-    Explorer の再起動は `ShellExecuteW` だと非同期で競合しやすく、タスクバーが消えたままになる等の不具合が起きることがありました。
-    そのため、`CreateProcessW + WaitForSingleObject` で `taskkill` の完了を待ってから `explorer.exe` を起動する方式にし、安定化しました。
+-   WinAPI から外部コマンドを制御してツール導入
 
-### 実施する設定（例）
+    -   winget で Google Chrome を導入
+    -   Tablacus Explorer (ZIP) をダウンロード・展開
 
--   ProxySettingsPerUser を 1 に設定（HKLM / Policies）
--   拡張子表示を ON（HideFileExt = 0、HKCU）
--   隠しファイル表示を ON（Hidden = 1、HKCU）
--   Explorer 再起動で反映
+-   Tablacus Explorer の config (XML) をテンプレから上書き適用
+
+## なぜ bat ではなく WinAPI なのか
+
+bat (`reg add` / `taskkill`) でも似た操作は可能ですが、本ツールは WinAPI を採用しています。
+
+-   bat よりも処理の統一がしやすい
+
+    -   外部コマンドの起動・待機・終了コード取得を共通関数にまとめられるため、処理フローを統一できます。
+
+-   bat よりも失敗時の扱いを単純に記述できる
+
+    -   終了コード判定や例外処理 (失敗したら中断、など) を丁寧に書いても複雑になりにくいです。
+
+-   bat よりも待つ / 待たないの制御を明確にできる
+
+    -   例えば explorer.exe (常駐プロセス) の再起動では、待つ処理と待たない処理を分けて制御し、安定した再起動を行っています。
+
+-   権限まわりを統一できる
+    -   非管理者で実行された場合は UAC を表示して昇格し、同じ手順で処理を継続できます。
+
+## 実行方法
+
+1. `SetupRunner.exe` を実行
+2. 管理者権限が必要な場合は自動で昇格 (UAC 表示)
+3. 完了ダイアログが表示されれば成功
+
+## フォルダ構成（抜粋）
+
+```
+SetupRunner/
+├─ src/              # C++ ソース
+├─ assets/
+│  └─ tablacus/
+│     └─ config/    # Tablacus Explorer の設定テンプレ(XML)
+├─ README.md
+└─ SetupRunner.sln
+```
+
+## 面接用に最小構成にしています
+
+本ツールは本来、さらに多くの初期設定や導入処理を自動化できます。
+
+面接では「再現性」「順序制御」「失敗時の扱い」を短時間で説明できるよう、
+あえて必要最小限の項目に絞っています。
