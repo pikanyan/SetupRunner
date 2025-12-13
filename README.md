@@ -40,18 +40,26 @@ bat (`reg add` / `taskkill`) でも似た操作は可能ですが、本ツール
 
 ## 実行方法
 
-1. `SetupRunner.exe` を実行
-2. 管理者権限が必要な場合は自動で昇格 (UAC 表示)
-3. 完了ダイアログが表示されれば成功
+1. `SetupRunner.exe` と `assets/` フォルダが同じ場所にあることを確認
+    - 例: `SetupRunner.exe` の隣に `assets\tablacus\config\*.xml` がある
+2. `SetupRunner.exe` を実行
+3. 管理者権限が必要な場合は自動で昇格 (UAC 表示)
+4. 完了ダイアログが表示されれば成功
 
 ## フォルダ構成（抜粋）
 
 ```
 SetupRunner/
-├─ src/              # C++ ソース
+├─ src/                      # C++ ソース
 ├─ assets/
 │  └─ tablacus/
-│     └─ config/    # Tablacus Explorer の設定テンプレ(XML)
+│     └─ config/            # Tablacus Explorer の設定テンプレ (XML)
+├─ x64/
+│  └─ Debug/
+│     ├─ SetupRunner.exe
+│     └─ assets/
+│        └─ tablacus/
+│           └─ config/
 ├─ README.md
 └─ SetupRunner.sln
 ```

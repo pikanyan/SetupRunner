@@ -95,6 +95,7 @@ namespace setup_runner::fs
                 if (!::CopyFileW(src.c_str(), dst.c_str(), FALSE))
                 {
                     ::FindClose(h);
+
                     return false;
                 }
             }
